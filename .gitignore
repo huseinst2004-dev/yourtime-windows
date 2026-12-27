@@ -3,3 +3,4 @@ dist/
 *.png
 *.user
 .vs/
+!docs/screenshots/*.png
