@@ -136,6 +136,7 @@ namespace YourTime
         static Label Lbl(string t, Font f, Color c, int h)
         {
             Label l = new Label(); l.Text = t; l.Font = f; l.ForeColor = c; l.Height = h; l.Dock = DockStyle.Top; l.TextAlign = ContentAlignment.MiddleLeft; l.AutoSize = false;
+            l.UseMnemonic = false; // otherwise "Settings & privacy" loses its ampersand
             return l;
         }
 
