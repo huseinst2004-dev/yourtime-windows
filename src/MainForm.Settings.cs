@@ -31,6 +31,8 @@ namespace YourTime
             nud.CheckedChanged += delegate { st.Nudges = nud.Checked; st.SaveSettings(); };
             CheckBox auto = Chk(S.L("تشغيل مع ويندوز (في الخلفية)", "Start with Windows (in background)"), st.Autostart);
             auto.CheckedChanged += delegate { st.Autostart = auto.Checked; st.SaveSettings(); SetAutostart(auto.Checked); };
+            CheckBox listed = Chk(S.L("إظهاره في قائمة تطبيقات ويندوز (لوحة التحكم)", "Show in Windows Apps list (Control Panel)"), st.Listed);
+            listed.CheckedChanged += delegate { st.Listed = listed.Checked; st.SaveSettings(); Uninstaller.SetListed(listed.Checked); };
             Label exH = Lbl(S.L("تطبيقات مستبعدة من الحساب (علامة = مستبعد)", "Excluded apps (checked = not counted)"), Th.FT, Th.Text, 38);
             CheckedListBox ex = new CheckedListBox(); ex.Height = 190; ex.BackColor = Th.Panel; ex.ForeColor = Th.Text; ex.BorderStyle = BorderStyle.None; ex.CheckOnClick = true; ex.Font = Th.F;
             List<string> apps = new List<string>(st.AllApps()); apps.Sort(StringComparer.OrdinalIgnoreCase);
@@ -45,8 +47,9 @@ namespace YourTime
             b1.Controls.Add(Btn(S.L("تصدير JSON", "Export JSON"), delegate { Export(false); }, false));
             b1.Controls.Add(Btn(S.L("فتح مجلد البيانات", "Open data folder"), delegate { Process.Start("explorer.exe", st.Dir); }, false));
             Button del = Btn(S.L("حذف كل البيانات", "Delete all data"), delegate { DeleteAll(); }, false); del.BackColor = Color.FromArgb(110, 38, 44); b1.Controls.Add(del);
+            Button unin = Btn(S.L("إزالة البرنامج", "Uninstall"), delegate { if (Uninstaller.Run(st, this, 0)) Quit(); }, false); unin.BackColor = Color.FromArgb(110, 38, 44); b1.Controls.Add(unin);
             Stack(p, h, priv, Gap(8), Row(S.L("اللغة", "Language"), lang), Row(S.L("اعتبار الخمول بعد", "Idle after"), idle), Row(S.L("الاحتفاظ بالسجل", "Keep history"), keep),
-                Row("", nud), Row("", auto), Gap(8), exH, ex, Gap(14), b1);
+                Row("", nud), Row("", auto), Row("", listed), Gap(8), exH, ex, Gap(14), b1);
             return p;
         }
 
