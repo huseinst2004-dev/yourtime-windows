@@ -24,6 +24,13 @@ Made from generated demo data, not real usage (`tools/make-demo-data.ps1`).
 ## Run
 Download `YourTime.exe` from the latest CI run, or build it yourself (below). Closing the window keeps it in the tray.
 
+## Remove it
+It is a single portable file, and it removes itself:
+- **Settings > Uninstall** (or **Settings > Apps** in Windows, where it is listed by default). You choose whether your usage data goes too.
+- It deletes the start-with-Windows entry, its line in Apps & features, and the `.exe`. Files you exported are never touched.
+- By hand: `YourTime.exe --uninstall` asks the question; add `--silent` to keep your data or `--silent --wipe` to delete it too.
+- Untick *Show in Windows Apps list* if you do not want the entry.
+
 ## Build and test
 No SDK needed, only Windows 10/11:
 ```powershell
@@ -35,5 +42,6 @@ More: [Privacy](docs/PRIVACY.md) · [Architecture](docs/ARCHITECTURE.md) · [Cha
 
 ## Options
 - `--data=<folder>` keeps all data in another folder, with its own single-instance lock. Handy for demos and testing.
+- `--uninstall [--silent [--wipe]]` removes the program (see above).
 - `--tray` starts hidden in the tray, `--page=0..3` opens a page, `--shot=file.png` saves a picture of it and exits.
 - `powershell -File tools/make-demo-data.ps1 -Dir <folder>` fills a folder with made-up data to try the app with.
