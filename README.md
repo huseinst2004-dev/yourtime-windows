@@ -5,6 +5,14 @@
 Screen time and active/rest schedules for your PC. Local only, no account, no internet.
 Windows twin of the Android app [yourtime-online](https://github.com/huseinst2004-dev/yourtime-online).
 
+## Screenshots
+Made from generated demo data, not real usage (`tools/make-demo-data.ps1`).
+
+![Today](docs/screenshots/dashboard.png)
+![Schedules](docs/screenshots/schedules.png)
+![History](docs/screenshots/history.png)
+![Settings](docs/screenshots/settings.png)
+
 ## Features
 - Tracks which program you use and for how long (process name only), pauses when you are idle.
 - Dashboard: today vs yesterday, peak hour, 24-hour line, most used apps.
@@ -24,3 +32,8 @@ powershell -ExecutionPolicy Bypass -File build.ps1   # -> dist\YourTime.exe
 ```
 
 More: [Privacy](docs/PRIVACY.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
+
+## Options
+- `--data=<folder>` keeps all data in another folder, with its own single-instance lock. Handy for demos and testing.
+- `--tray` starts hidden in the tray, `--page=0..3` opens a page, `--shot=file.png` saves a picture of it and exits.
+- `powershell -File tools/make-demo-data.ps1 -Dir <folder>` fills a folder with made-up data to try the app with.
