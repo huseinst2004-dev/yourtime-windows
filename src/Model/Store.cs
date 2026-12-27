@@ -16,7 +16,7 @@ namespace YourTime
         public HashSet<string> Excluded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, string> Names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public int IdleMin = 5, Retention = 90;
-        public bool Nudges, Autostart, Onboarded;
+        public bool Nudges, Autostart, Onboarded, Listed = true;
         string fSess, fSet, fSched, fNames;
         static readonly string[] DefaultExcluded = { "lockapp", "shellexperiencehost", "searchhost", "startmenuexperiencehost", "explorer", "textinputhost", "yourtime", "searchapp", "taskmgr" };
 
@@ -52,6 +52,7 @@ namespace YourTime
                     case "nudges": Nudges = v == "1"; break;
                     case "autostart": Autostart = v == "1"; break;
                     case "onboarded": Onboarded = v == "1"; break;
+                    case "listed": Listed = v != "0"; break;
                     case "ex": if (v.Length > 0) Excluded.Add(v); break;
                 }
             }
@@ -62,7 +63,7 @@ namespace YourTime
             StringBuilder b = new StringBuilder();
             b.AppendLine("lang=" + S.Lang); b.AppendLine("idle=" + IdleMin); b.AppendLine("keep=" + Retention);
             b.AppendLine("nudges=" + (Nudges ? 1 : 0)); b.AppendLine("autostart=" + (Autostart ? 1 : 0));
-            b.AppendLine("onboarded=" + (Onboarded ? 1 : 0));
+            b.AppendLine("onboarded=" + (Onboarded ? 1 : 0)); b.AppendLine("listed=" + (Listed ? 1 : 0));
             foreach (string e in Excluded) b.AppendLine("ex=" + e);
             File.WriteAllText(fSet, b.ToString(), Encoding.UTF8);
         }
